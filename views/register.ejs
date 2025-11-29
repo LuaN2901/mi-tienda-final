@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2 class="auth-title">Crear Cuenta</h2>
+        
+        <% if (error) { %>
+            <div class="alert-error"><%= error %></div>
+        <% } %>
+
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <input type="text" name="name" class="form-input" placeholder="Nombre completo" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" class="form-input" placeholder="Correo electrónico" required>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" class="form-input" placeholder="Contraseña segura" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Registrarse</button>
+        </form>
+
+        <div class="auth-link">
+            ¿Ya eres cliente? <a href="/login">Ingresa aquí</a>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

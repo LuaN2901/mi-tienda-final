@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="container" style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+    <h2>Historial de Compras</h2>
+    
+    <% if (orders.length > 0) { %>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background: #333; color: white;">
+                    <th style="padding: 10px;">ID Orden</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Comprobante</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach(order => { %>
+                    <tr style="border-bottom: 1px solid #ddd; text-align: center;">
+                        <td style="padding: 10px;">#<%= order.id %></td>
+                        <td><%= new Date(order.date).toLocaleString() %></td>
+                        
+                        <td style="color: #28a745; font-weight: bold;">$<%= Number(order.total).toFixed(2) %></td>
+                        <td>
+                            <a href="/history/ticket/<%= order.id %>" class="btn" style="background: #dc3545; padding: 5px 10px; font-size: 0.9em;">
+                                Descargar PDF
+                            </a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>Aún no has realizado ninguna compra.</p>
+        <a href="/" class="btn">Ir a comprar</a>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

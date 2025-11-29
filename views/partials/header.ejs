@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Premium Node.js</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1><a href="/">Tienda <span style="color: #f59e0b;">LuanStore</span></a></h1>
+            <ul>
+    <li><a href="/">Inicio</a></li>
+    <li>
+        <a href="/cart" style="display: flex; align-items: center; gap: 8px;">
+            Carrito
+            <% if(cart.length > 0) { %>
+                <span style="background: var(--primary); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75em; font-weight: 600;">
+                    <%= cart.length %>
+                </span>
+            <% } %>
+        </a>
+    </li> 
+    
+    <% if (user) { %>
+        <li style="color: #94a3b8; font-weight: 300;">|</li>
+        <li><a href="/history">Historial</a></li>
+        <li><a href="/logout" style="color: #ef4444;">Salir</a></li>
+    <% } else { %>
+        <li><a href="/login">Ingresar</a></li>
+        <li><a href="/register" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">Crear Cuenta</a></li>
+    <% } %>
+</ul>
+        </div>
+    </nav>
+    
+    <div class="container" style="min-height: 80vh; padding-top: 20px;">
